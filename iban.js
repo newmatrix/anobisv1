@@ -99,7 +99,7 @@ async function generateCalculatedIbans(amount) {
 
     outputField.value = "Calculating... Please wait ⏳";
     let results = "";
-    const proxy = "https://corsproxy.io/?";
+    const proxy = "https://api.allorigins.win/raw?url=";
 
     for (let i = 0; i < amount; i++) {
         let randomAcc = "";
@@ -217,7 +217,7 @@ async function startIbanCheck() {
     btnClear.style.display = 'none';
     btnStop.style.display = 'inline-block';
 
-    const proxy = "https://corsproxy.io/?";
+    const proxy = "https://api.allorigins.win/raw?url=";
 
     for (let i = 0; i < total; i++) {
         if (!isIbanChecking) break;

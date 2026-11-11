@@ -287,7 +287,7 @@ async function openBinModal() {
     dataDiv.style.display = "none";
 
     try {
-        const response = await fetch(`https://corsproxy.io/?https://lookup.binlist.net/${bin}`);
+        const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(`https://lookup.binlist.net/${bin}`)}`);
         if (!response.ok) throw new Error("Not Found");
         const data = await response.json();
 

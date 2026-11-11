@@ -43,7 +43,7 @@ async function fetchMyIpInfo() {
         const ipData = await ipResponse.json();
         const myIp = ipData.ip;
 
-        const detailsResponse = await fetch(`https://corsproxy.io/?https://ipwho.is/${myIp}`);
+        const detailsResponse = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(`https://ipwho.is/${myIp}`)}`);
         const data = await detailsResponse.json();
 
         if (!data.success) throw new Error(data.message || "Failed to fetch data");
@@ -140,7 +140,7 @@ async function lookupTargetIp() {
     mapContainer.style.display = 'none';
 
     try {
-        const response = await fetch(`https://corsproxy.io/?https://ipwho.is/${input}`);
+        const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(`https://ipwho.is/${input}`)}`);
         const data = await response.json();
 
         btn.innerText = "SCAN TARGET 🚀";

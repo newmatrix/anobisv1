@@ -20,7 +20,7 @@ async function scanSubdomains() {
     countBadge.innerText = "0";
 
     let uniqueSubs = new Map(); 
-    const proxy = "https://corsproxy.io/?";
+    const proxy = "https://api.allorigins.win/raw?url=";
 
     try {
         // 1. روابط الخدمات الأربعة
@@ -125,13 +125,14 @@ async function scanSubdomains() {
 }
 
 async function checkLinkStatus(sub, statusEl) {
-    const proxy = "https://corsproxy.io/?";
+    const proxy = "https://api.allorigins.win/raw?url=";
     try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 5000); 
 
+        // ملحوظة: allorigins بيدعم GET بس، فاستبدلنا HEAD بـ GET
         const response = await fetch(proxy + encodeURIComponent(`http://${sub}`), { 
-            method: 'HEAD', 
+            method: 'GET', 
             signal: controller.signal 
         });
         
